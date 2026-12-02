@@ -369,54 +369,58 @@ MN_HeresyHelperTo = {
 
 #Conversion Helper used in other scripted effects
 MN_HeresyHelper = {
+	# A full province may have no slot for the requested destination.
 	if = {
-		limit = { is_key_equal = { lhs = MN_S0 $typefrom$ = $from$ } }
-		MN_HeresyHelperFrom = { slot = 0 }
-	}
-	else_if = {
-		limit = { is_key_equal = { lhs = MN_S1 $typefrom$ = $from$ } }
-		MN_HeresyHelperFrom = { slot = 1 }
-	}
-	else_if = {
-		limit = { is_key_equal = { lhs = MN_S2 $typefrom$ = $from$ } }
-		MN_HeresyHelperFrom = { slot = 2 }
-	}
-	else_if = {
-		limit = { is_key_equal = { lhs = MN_S3 $typefrom$ = $from$ } }
-		MN_HeresyHelperFrom = { slot = 3 }
-	}
-	else_if = {
-		limit = { is_key_equal = { lhs = MN_S4 $typefrom$ = $from$ } }
-		MN_HeresyHelperFrom = { slot = 4 }
-	}
-	else_if = {
-		limit = { is_key_equal = { lhs = MN_S5 $typefrom$ = $from$ } }
-		MN_HeresyHelperFrom = { slot = 5 }
-	}
-	
-	if = {
-		limit = { is_key_equal = { lhs = MN_S0 $typeto$ = $to$ } }
-		MN_HeresyHelperTo = { slot = 0 }
-	}
-	else_if = {
-		limit = { is_key_equal = { lhs = MN_S1 $typeto$ = $to$ } }
-		MN_HeresyHelperTo = { slot = 1 }
-	}
-	else_if = {
-		limit = { is_key_equal = { lhs = MN_S2 $typeto$ = $to$ } }
-		MN_HeresyHelperTo = { slot = 2 }
-	}
-	else_if = {
-		limit = { is_key_equal = { lhs = MN_S3 $typeto$ = $to$ } }
-		MN_HeresyHelperTo = { slot = 3 }
-	}
-	else_if = {
-		limit = { is_key_equal = { lhs = MN_S4 $typeto$ = $to$ } }
-		MN_HeresyHelperTo = { slot = 4 }
-	}
-	else_if = {
-		limit = { is_key_equal = { lhs = MN_S5 $typeto$ = $to$ } }
-		MN_HeresyHelperTo = { slot = 5 }
+		limit = { MN_CheckRelSlot = { Type = $typeto$ Religion = $to$ } }
+		if = {
+			limit = { is_key_equal = { lhs = MN_S0 $typefrom$ = $from$ } }
+			MN_HeresyHelperFrom = { slot = 0 }
+		}
+		else_if = {
+			limit = { is_key_equal = { lhs = MN_S1 $typefrom$ = $from$ } }
+			MN_HeresyHelperFrom = { slot = 1 }
+		}
+		else_if = {
+			limit = { is_key_equal = { lhs = MN_S2 $typefrom$ = $from$ } }
+			MN_HeresyHelperFrom = { slot = 2 }
+		}
+		else_if = {
+			limit = { is_key_equal = { lhs = MN_S3 $typefrom$ = $from$ } }
+			MN_HeresyHelperFrom = { slot = 3 }
+		}
+		else_if = {
+			limit = { is_key_equal = { lhs = MN_S4 $typefrom$ = $from$ } }
+			MN_HeresyHelperFrom = { slot = 4 }
+		}
+		else_if = {
+			limit = { is_key_equal = { lhs = MN_S5 $typefrom$ = $from$ } }
+			MN_HeresyHelperFrom = { slot = 5 }
+		}
+
+		if = {
+			limit = { is_key_equal = { lhs = MN_S0 $typeto$ = $to$ } }
+			MN_HeresyHelperTo = { slot = 0 }
+		}
+		else_if = {
+			limit = { is_key_equal = { lhs = MN_S1 $typeto$ = $to$ } }
+			MN_HeresyHelperTo = { slot = 1 }
+		}
+		else_if = {
+			limit = { is_key_equal = { lhs = MN_S2 $typeto$ = $to$ } }
+			MN_HeresyHelperTo = { slot = 2 }
+		}
+		else_if = {
+			limit = { is_key_equal = { lhs = MN_S3 $typeto$ = $to$ } }
+			MN_HeresyHelperTo = { slot = 3 }
+		}
+		else_if = {
+			limit = { is_key_equal = { lhs = MN_S4 $typeto$ = $to$ } }
+			MN_HeresyHelperTo = { slot = 4 }
+		}
+		else_if = {
+			limit = { is_key_equal = { lhs = MN_S5 $typeto$ = $to$ } }
+			MN_HeresyHelperTo = { slot = 5 }
+		}
 	}
 
 	set_province_flag = DG_Update # Do once at the end of the month
